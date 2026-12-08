@@ -6,6 +6,7 @@ test_that("Test QC workflow", {
   on.exit(unlink(temp_dir, recursive = TRUE))
 
   workflow_QC(D_hcc,
+              assayName = "intensity_norm",
               groupColumn = "Group",
               group2Column = NULL,
               groupColours = NULL,

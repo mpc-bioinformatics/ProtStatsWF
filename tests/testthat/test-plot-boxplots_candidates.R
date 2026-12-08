@@ -4,7 +4,7 @@ test_that("Boxplots_candidates creates output PDF", {
   dir.create(temp_dir)
   on.exit(unlink(temp_dir, recursive = TRUE))
 
-  BoxplotsCandidates(SE = D_hcc$SE[candidates[1:5], ],
+  BoxplotsCandidates(SE = D_hcc[candidates[1:5], ],
                       assay = "intensity_norm",
                       groupColumn = "Group",
                       proteinNameColumn = "Protein",

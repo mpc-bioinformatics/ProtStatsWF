@@ -5,9 +5,10 @@
 \title{QC Workflow (QCQuant)}
 \usage{
 workflow_QC(
-  D,
+  SE,
   groupColumn = NULL,
   group2Column = NULL,
+  assayName = "intensity_norm",
   outputPath,
   outType = "xlsx",
   suffix = "",
@@ -40,7 +41,7 @@ workflow_QC(
 )
 }
 \arguments{
-\item{D}{\strong{list} \cr
+\item{SE}{\strong{SummarizedExperiment object} \cr
 Result from \code{\link[=prepareData]{prepareData()}} containing the prepared data.}
 
 \item{groupColumn}{\strong{character(1)} \cr
@@ -50,6 +51,9 @@ plots. Default is NULL (no group information for colouring).}
 \item{group2Column}{\strong{character(1)} \cr
 Name of the column that contains a secondary group information (used only in
 PCA_plot for shape of the data points). Default is NULL.}
+
+\item{assayName}{\strong{character(1)} \cr
+Name of assay in SE to use. Default is "intensity_norm".}
 
 \item{outputPath}{\strong{character(1)} \cr
 Path to save the output files. The corresponding folder must exist.}

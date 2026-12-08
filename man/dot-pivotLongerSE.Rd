@@ -8,7 +8,6 @@
 #'Also adds the information from colData and rowData.
 #'
 #' @param SE A SummarizedExperiment object.
-#' @param cols Columns to pivot.
 #'
 #' @importFrom dplyr left_join
 #' @importFrom SummarizedExperiment assay colData rowData
@@ -16,7 +15,7 @@
 #'
 #' @returns A data frame in long format.}
 \usage{
-.pivotLongerSE(SE, assayName, cols, sampleInfo, sampleNameColumn)
+.pivotLongerSE(SE, assayName)
 }
 \description{
 #' Pivot SE to long format
@@ -25,7 +24,6 @@
 #'Also adds the information from colData and rowData.
 #'
 #' @param SE A SummarizedExperiment object.
-#' @param cols Columns to pivot.
 #'
 #' @importFrom dplyr left_join
 #' @importFrom SummarizedExperiment assay colData rowData

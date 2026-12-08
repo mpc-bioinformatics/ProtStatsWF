@@ -12,7 +12,7 @@ test_that("workflow_ttest runs without error on HCC data", {
   on.exit(unlink(temp_dir, recursive = TRUE))
 
 
-  result <- workflow_ttest(D = D_hcc_small, groupColumn = "Group", outputPath = temp_dir,
+  result <- workflow_ttest(SE = D_hcc_small, groupColumn = "Group", outputPath = temp_dir,
                            verbose = FALSE, thresFC = 1, thresP = 0.6,
                            significantAfterFDR = FALSE)
 
@@ -45,12 +45,12 @@ test_that("workflow_ttest errors with more than 2 groups", {
   D <- D_hcc
 
   # Inject a fake third group into colData to trigger the guard
-  SummarizedExperiment::colData(D$SE)$FakeGroup <- factor(
+  SummarizedExperiment::colData(D)$FakeGroup <- factor(
     c(rep("A", 10), rep("B", 14), rep("C", 14))
   )
 
   expect_error(
-    workflow_ttest(D = D, groupColumn = "FakeGroup", outputPath = temp_dir,
+    workflow_ttest(SE = D, groupColumn = "FakeGroup", outputPath = temp_dir,
                    verbose = FALSE),
     "exactly 2 groups"
   )

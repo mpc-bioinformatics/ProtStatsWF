@@ -5,7 +5,7 @@
 \title{t-test workflow}
 \usage{
 workflow_ttest(
-  D,
+  SE,
   groupColumn,
   outputPath,
   sampleColumn = NULL,
@@ -41,7 +41,7 @@ workflow_ttest(
 )
 }
 \arguments{
-\item{D}{\strong{list} \cr
+\item{SE}{\strong{SummarizedExperiment object} \cr
 Result from \code{\link[=prepareData]{prepareData()}} containing the prepared data.}
 
 \item{groupColumn}{\strong{character(1)} \cr

@@ -5,7 +5,8 @@
 \title{Calculate MA plots for proteomics data set.}
 \usage{
 MAPlots(
-  D,
+  SE,
+  assayName = "intensity_norm",
   outputPath,
   suffix = "",
   labels = as.character(1:ncol(D)),
@@ -19,7 +20,7 @@ MAPlots(
 )
 }
 \arguments{
-\item{D}{\strong{matrix} \cr
+\item{SE}{\strong{SummarizedExperiment} \cr
 Data set containing peptide or protein intensities in wide format.}
 
 \item{outputPath}{\strong{character(1)} \cr
@@ -29,12 +30,13 @@ Path to a folder for saving a pdf file with the MA-Plots. Folder must exist.}
 Suffix for the output file. Should start with an underscore. Default is "".}
 
 \item{labels}{\strong{character} \cr
-Vector containing sample labels for each sample. Default is
-'as.character(1:ncol(D))', i.e. the respective column number.}
+Vector containing sample labels for each sample. Default is NULL, which is
+replaced by the respective column number.}
 
 \item{labels2}{\strong{character} \cr
 Vector containing a second set of sample labels which are printed as a
-second line. Default is 'colnames(D)', i.e. the respective column names.}
+second line. Default is NULL, which is replaced by the
+respective column names.}
 
 \item{maxPlots}{\strong{integer(1)} \cr
 The maximum number of MA plots that should be generated. Default is 5000.
@@ -71,9 +73,8 @@ D <- prepareData(dataPath = file_proteins, intensityColumns = 6:43,
   proteinNameColumn = "Protein", sampleInfoPath = file_clinical,
   sampleNameColumn = "Sample", verbose = FALSE)
 
-Intensities <- SummarizedExperiment::assay(D$SE)
-
-MAPlots(Intensities[,1:5], outputPath = tempdir(), verbose = FALSE)
+MAPlots(SE, assayName = "intensity_norm",
+  outputPath = tempdir(), verbose = FALSE)
 }
 \seealso{
 \code{\link[=.MAPlotSingle]{.MAPlotSingle()}} for internal function that generates a single plot.

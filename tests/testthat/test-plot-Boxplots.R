@@ -49,3 +49,16 @@ test_that("Boxplots works without grouping", {
   vdiffr::expect_doppelganger("Boxplots_test_file_4", boxplots)
 })
 
+test_that("Boxplots of non-normalized data", {
+  boxplots <- Boxplots(D_long_nonorm,
+                       valueColumn = "intensity",
+                       method = "boxplot",
+                       groupColumn = NULL,
+                       groupColours = NULL,
+                       baseSize = 15,
+                       lwd = 0.5,
+                       outlierSize = 1)
+
+  vdiffr::expect_doppelganger("Boxplots_test_file_5", boxplots)
+})
+

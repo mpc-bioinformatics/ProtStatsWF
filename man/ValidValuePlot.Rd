@@ -4,7 +4,13 @@
 \alias{ValidValuePlot}
 \title{Barplots showing the number of valid values for each sample.}
 \usage{
-ValidValuePlot(D_long, groupColumn = NULL, groupColours = NULL, baseSize = 15)
+ValidValuePlot(
+  D_long,
+  valueColumn = "intensity_norm",
+  groupColumn = NULL,
+  groupColours = NULL,
+  baseSize = 15
+)
 }
 \arguments{
 \item{D_long}{\strong{data.frame} \cr
@@ -25,6 +31,10 @@ colours are used.}
 
 \item{baseSize}{\strong{numeric(1)} \cr
 The base size of the font used for axis labels etc. Default is 15.}
+
+\item{valueColum}{\strong{character(1)} \cr
+Name of the column in D_long that contains the intensities. Defaults to
+"intensity_column".}
 }
 \value{
 A list with two elements:
@@ -46,6 +56,8 @@ D <- prepareData(dataPath = file_proteins, intensityColumns = 6:43,
   proteinNameColumn = "Protein", sampleInfoPath = file_clinical,
   sampleNameColumn = "Sample", verbose = FALSE)
 
-ValidValuePlot(D_long = D$D_long, groupColumn = "Group")
+D_long <- .pivotLongerSE(SE = D, assayName = "intensity_norm")
+
+ValidValuePlot(D_long = D_long, groupColumn = "Group")
 
 }

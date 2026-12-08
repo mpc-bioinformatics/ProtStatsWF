@@ -6,7 +6,7 @@ test_that("paired ttest statistical results are consistent", {
 test_that("unpaired ttest statistical results are consistent", {
 
 
-  ttest_res <- ttest(SE = D_hcc$SE, assay = "intensity_norm",
+  ttest_res <- ttest(SE = D_hcc, assay = "intensity_norm",
                      groupColumn = "Group", sampleColumn = NULL,
                      logBeforeTest = FALSE, delogForFC = TRUE, logBase = 2,
                      minObs = 3, paired = FALSE,

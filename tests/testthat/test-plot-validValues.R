@@ -1,5 +1,5 @@
 
-test_that("Prepare data from csv file", {
+test_that("Valid value plot default", {
   vvplot <- ValidValuePlot(D_long,
                            valueColumn = "intensity_norm",
                            groupColumn = "Group",
@@ -17,10 +17,10 @@ test_that("ValidValuePlot works without grouping", {
                            groupColours = NULL,
                            baseSize = 15)
 
-  expect_s3_class(vvplot$plot, "ggplot")
-  expect_true(all(c(".sample", "nrvalid", "meanvalid") %in% colnames(vvplot$table)))
-  expect_false("group" %in% colnames(vvplot$table))
+  expect_snapshot(vvplot$table)
+  vdiffr::expect_doppelganger("ValidValuePlot_test_file_2", vvplot$plot)
 })
+
 
 
 ## TODO: test different colours and base_size

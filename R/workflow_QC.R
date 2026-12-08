@@ -202,10 +202,11 @@ workflow_QC <- function(SE,
   #### Calculate Boxlots ####
 
   boxplots <- Boxplots(D_long = D_long,
-                           groupColumn = groupColumn,
-                           groupColours = groupColours,
-                           baseSize = baseSize,
-                           method = boxplotMethod, lwd = boxplotLWD,
+                       valueColumn = assayName,
+                       groupColumn = groupColumn,
+                       groupColours = groupColours,
+                       baseSize = baseSize,
+                       method = boxplotMethod, lwd = boxplotLWD,
                        outlierSize = boxplotOutlierSize)
 
   ggplot2::ggsave(file.path(outputPath, paste0("boxplot", suffix, ".", plotDevice)),
@@ -221,7 +222,8 @@ workflow_QC <- function(SE,
 
 
   if (MAMaxPlots > 0) {
-    ma_data <- MAPlots(D = SummarizedExperiment::assay(D$SE),  ### TODO: define which assay
+    ma_data <- MAPlots(SE = SE,
+                       assayName = assayName,
                         outputPath = outputPath, suffix = suffix,
                         maxPlots = MAMaxPlots, alpha = MAAlpha,
                         plotHeight = plotHeight_MA,
@@ -236,6 +238,7 @@ workflow_QC <- function(SE,
   pca_data <- PCA_Plot(SE = SE,
                        groupForColour = groupColumn,
                        groupForShape = group2Column,
+                       assayName = assayName,
                        #impute = PCA_impute,
                        imputeMethod = PCAImputeMethod,
                        propNA = PCAPropNA,

@@ -6,6 +6,7 @@ test_that("Test MA plots", {
   on.exit(unlink(temp_dir, recursive = TRUE))
 
   MAPlots(SE = D_hcc,
+          assayName = "intensity_norm",
            outputPath = temp_dir, suffix = "",
            maxPlots = 2, alpha = 1,
            plotHeight = 15,
@@ -17,7 +18,7 @@ test_that("Test MA plots", {
 })
 
 ## TODO: test different other settings
-## TODO: test single MA plot with snapshot
+## TODO: test single MA plot with snapshot (including with and without normalization)
 
 
 

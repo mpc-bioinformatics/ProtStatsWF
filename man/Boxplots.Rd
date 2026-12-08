@@ -6,6 +6,7 @@
 \usage{
 Boxplots(
   D_long,
+  valueColumn = "intensity_norm",
   method = "boxplot",
   groupColumn = NULL,
   groupColours = NULL,
@@ -20,7 +21,10 @@ The data set in long format, output object from \link{prepareData}.
 Must at least contain the columns ".sample" (sample IDs) and
 "intensity_norm" (protein intensities).
 May contain additional columns that can be used for assigning samples to
-groups for colouring.}
+groups for colouring.
+@param valueColum \strong{character(1)} \cr
+Name of the column in D_long that contains the intensities. Defaults to
+"intensity_column".}
 
 \item{method}{\strong{character(1)} \cr
 Options are "boxplot" (default) and "violinplot".}
@@ -58,5 +62,7 @@ D <- prepareData(dataPath = file_proteins, intensityColumns = 6:43,
   proteinNameColumn = "Protein", sampleInfoPath = file_clinical,
   sampleNameColumn = "Sample", verbose = FALSE)
 
-Boxplots(D_long = D$D_long, method = "boxplot", groupColumn = "Group")
+D_long <- .pivotLongerSE(SE = D, assayName = "intensity_norm")
+
+Boxplots(D_long = D_long, method = "boxplot", groupColumn = "Group")
 }

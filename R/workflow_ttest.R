@@ -13,7 +13,7 @@
 #' changes as well as boxplots and a heatmap of the significant biomarker
 #' candidates.
 #'
-#' @param D **list** \cr
+#' @param SE **SummarizedExperiment object** \cr
 #' Result from [prepareData()] containing the prepared data.
 #' @param groupColumn **character(1)** \cr
 #' Name of the column that contains the groups that are compared with a t-test.
@@ -130,7 +130,7 @@
 #'                          outputPath = tempdir())
 #' }
 
-workflow_ttest <- function(D,
+workflow_ttest <- function(SE,
                            groupColumn,
                            outputPath,
 
@@ -179,19 +179,17 @@ workflow_ttest <- function(D,
       call. = FALSE)
   }
 
-  checkmate::assertList(D)
-  checkmate::assertSubset("SE", names(D))
-  checkmate::assertClass(D$SE, "SummarizedExperiment")
+  checkmate::assertClass(SE, "SummarizedExperiment")
   checkmate::assertCharacter(assayName, len = 1)
-  checkmate::assertSubset(assayName, names(SummarizedExperiment::assays(D$SE)))
+  checkmate::assertSubset(assayName, names(SummarizedExperiment::assays(SE)))
   checkmate::assertCharacter(groupColumn, len = 1)
-  checkmate::assertSubset(groupColumn, colnames(SummarizedExperiment::colData(D$SE)))
+  checkmate::assertSubset(groupColumn, colnames(SummarizedExperiment::colData(SE)))
   checkmate::assertCharacter(sampleColumn, len = 1, null.ok = TRUE)
   if (!is.null(sampleColumn)) {
-    checkmate::assertSubset(sampleColumn, colnames(SummarizedExperiment::colData(D$SE)))
+    checkmate::assertSubset(sampleColumn, colnames(SummarizedExperiment::colData(SE)))
   }
   checkmate::assertCharacter(proteinNameColumn, len = 1)
-  checkmate::assertSubset(proteinNameColumn, colnames(SummarizedExperiment::rowData(D$SE)))
+  checkmate::assertSubset(proteinNameColumn, colnames(SummarizedExperiment::rowData(SE)))
   checkmate::assertDirectoryExists(outputPath, access = "w")
   checkmate::assertCharacter(suffix, len = 1)
   checkmate::assertFlag(varEqual)
@@ -215,10 +213,10 @@ workflow_ttest <- function(D,
 
   #### Extract data from SummarizedExperiment ####
 
-  DATA   <- as.data.frame(SummarizedExperiment::assay(D$SE, assayName))
-  ID     <- as.data.frame(SummarizedExperiment::rowData(D$SE))
-  group  <- droplevels(factor(SummarizedExperiment::colData(D$SE)[, groupColumn]))
-  sample <- if (!is.null(sampleColumn)) factor(SummarizedExperiment::colData(D$SE)[, sampleColumn]) else NULL
+  DATA   <- as.data.frame(SummarizedExperiment::assay(SE, assayName))
+  ID     <- as.data.frame(SummarizedExperiment::rowData(SE))
+  group  <- droplevels(factor(SummarizedExperiment::colData(SE)[, groupColumn]))
+  sample <- if (!is.null(sampleColumn)) factor(SummarizedExperiment::colData(SE)[, sampleColumn]) else NULL
 
   if (length(levels(group)) != 2) {
     stop("workflow_ttest requires exactly 2 groups in '", groupColumn, "', but found: ",
@@ -239,7 +237,7 @@ workflow_ttest <- function(D,
 
   #### Calculate ttest ####
 
-  test_results <- ttest(SE = D$SE,
+  test_results <- ttest(SE = SE,
                         assay = assayName,
                         groupColumn = groupColumn,
                         sampleColumn = sampleColumn,
@@ -319,7 +317,7 @@ workflow_ttest <- function(D,
   #### Create Boxplots of Biomarker Candidates ####
 
   if (length(candidates) > 0) {
-    BoxplotsCandidates(SE = D$SE[candidates, ],
+    BoxplotsCandidates(SE = SE[candidates, ],
                         assay = assayName,
                         groupColumn = groupColumn,
                         proteinNameColumn = proteinNameColumn,
