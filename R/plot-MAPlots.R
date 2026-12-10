@@ -9,6 +9,8 @@
 #' @param pointColour **character** \cr
 #' The color of the data points. Either a single value (colour for all points)
 #' or vector containing a colour for each data point.
+#' @param main **character(1)** \cr
+#' Main title for MA plot.
 #' @param ... \cr
 #' Additional arguments for [affy::ma.plot].
 #'
@@ -35,7 +37,8 @@
 #'
 #' ProtStatsWF:::.MAPlotSingle(sample1 = s1, sample2 = s2)
 .MAPlotSingle <- function(sample1, sample2,
-                          alpha = 1, pointColour = "black", ...) {
+                          alpha = 1, pointColour = "black", main = "",
+                          ...) {
 
   if (!requireNamespace("affy", quietly = TRUE)) {
     stop("Package \"affy\" must be installed to plot an MA plot.",
@@ -47,13 +50,20 @@
   M <- stats::na.omit(sample1 - sample2)
   A <- stats::na.omit((sample1 + sample2)/2)
 
-  if (length(pointColour) > 1) {
-    na.ind <- attr(M, "na.action")
-    pointColour <- pointColour[-na.ind]
-  }
+  ### if there are no proteins common between the two samples:
+  if (length(M) == 0) {
+      plot.new() # empty plot
+      title(main = main)
+  } else {
 
-  affy::ma.plot(A = A, M = M, pch = 16, cex = 0.7, col = pointColour,
-                show.statistics = FALSE, ...)
+      if (length(pointColour) > 1) {
+          na.ind <- attr(M, "na.action")
+          pointColour <- pointColour[-na.ind]
+      }
+
+      affy::ma.plot(A = A, M = M, pch = 16, cex = 0.7, col = pointColour,
+                    show.statistics = FALSE, main = main, ...)
+  }
 }
 
 
@@ -112,8 +122,8 @@
 MAPlots <- function(SE,
                     assayName = "intensity_norm",
                     outputPath, suffix = "",
-                    labels = as.character(1:ncol(D)),
-                    labels2 = colnames(D),
+                    labels = as.character(1:ncol(SE)),
+                    labels2 = colnames(SE),
                     maxPlots = 5000,
                     alpha = 1,
                     plotHeight = 15, plotWidth = 15,

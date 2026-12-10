@@ -4,7 +4,14 @@
 \alias{.MAPlotSingle}
 \title{Calculate one single MA plot for comparison of two samples}
 \usage{
-.MAPlotSingle(sample1, sample2, alpha = 1, pointColour = "black", ...)
+.MAPlotSingle(
+  sample1,
+  sample2,
+  alpha = 1,
+  pointColour = "black",
+  main = "",
+  ...
+)
 }
 \arguments{
 \item{sample1}{\strong{numeric} \cr
@@ -19,6 +26,9 @@ Transparency factor for data points. Default is 1, no transparency.}
 \item{pointColour}{\strong{character} \cr
 The color of the data points. Either a single value (colour for all points)
 or vector containing a colour for each data point.}
+
+\item{main}{\strong{character(1)} \cr
+Main title for MA plot.}
 
 \item{...}{\cr
 Additional arguments for \link[affy:ma.plot]{affy::ma.plot}.}
