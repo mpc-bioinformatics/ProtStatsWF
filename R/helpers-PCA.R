@@ -75,3 +75,5 @@
 
 
 
+### TODO: remove empty columns (only NAs) before calculating PCA.
+
